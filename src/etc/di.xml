@@ -19,6 +19,18 @@
             <argument name="storage" xsi:type="object">Infrangible\Task\Model\Session\Storage</argument>
         </arguments>
     </type>
+    <!-- an emulation of its own: Magento allows one level of emulation per instance, and mail templates emulate their
+         store with the shared instance, which would otherwise be in use by the task and be stopped by the template -->
+    <type name="Infrangible\Task\Console\Command\Script\TaskList">
+        <arguments>
+            <argument name="appEmulation" xsi:type="object" shared="false">Magento\Store\Model\App\Emulation</argument>
+        </arguments>
+    </type>
+    <type name="Infrangible\Task\Controller\Adminhtml\Run">
+        <arguments>
+            <argument name="appEmulation" xsi:type="object" shared="false">Magento\Store\Model\App\Emulation</argument>
+        </arguments>
+    </type>
     <type name="Magento\Config\Model\Config\Structure\Data">
         <plugin name="infrangible_task" type="Infrangible\Task\Plugin\Config\Model\Config\Structure\Data"/>
     </type>

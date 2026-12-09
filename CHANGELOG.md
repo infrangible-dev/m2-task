@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.4
+
+### Fixed
+
+- Tasks run with an emulation of their own instead of Magento's shared one. Magento allows one level of emulation
+  per instance: a mail sent by a task (for example a welcome mail of a customer import) could not emulate its store,
+  so it was rendered with the admin theme, without the CSS of the store, and then ended the emulation of the task.
+
 ## 3.0.3
 
 ### Fixed
