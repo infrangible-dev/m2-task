@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.3
+
+### Fixed
+
+- File tasks report a failed run when the import of a file returns false, not only when it throws: the admin shows the
+  error message, like for the file that is moved to the error folder.
+
 ## 3.0.2
 
 ### Changed

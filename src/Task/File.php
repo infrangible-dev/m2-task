@@ -44,7 +44,7 @@ abstract class File extends Files
     }
 
     /**
-     * Imports the files.
+     * Imports the files and returns whether all files were imported without errors.
      *
      * @return bool
      * @throws Exception
@@ -68,9 +68,17 @@ abstract class File extends Files
             $this->logging->debug(sprintf('Importing file %d/%d: %s', $index + 1, $fileCount, $importFile));
 
             try {
-                $this->importedFiles[ $importFile ] = $this->importFile($importFile);
+                $result = $this->importFile($importFile);
 
-                $this->logging->debug(sprintf('Successfully finished import of file: %s', $importFile));
+                $this->importedFiles[ $importFile ] = $result;
+
+                if ($result) {
+                    $this->logging->debug(sprintf('Successfully finished import of file: %s', $importFile));
+                } else {
+                    $this->logging->debug(sprintf('Finished import of file: %s with errors', $importFile));
+
+                    $success = false;
+                }
             } catch (Throwable $exception) {
                 $this->logging->debug(
                     sprintf('Could not finish import of file: %s because: %s', $importFile, $exception->getMessage())
